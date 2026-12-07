@@ -1,6 +1,6 @@
 import os
 import sqlite3
-from flask import Flask
+from flask import Flask, jsonify
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -31,6 +31,15 @@ def init_db():
 @app.route("/")
 def home():
     return "Tax Saving Assistant is running!"
+
+
+@app.route("/api/health")
+def health():
+    return jsonify({
+        "status": "ok",
+        "service": "Tax Saving Assistant API",
+        "ai_configured": bool(os.getenv("GROQ_API_KEY")),
+    })
 
 
 if __name__ == "__main__":
